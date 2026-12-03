@@ -39,3 +39,22 @@ LOG_PATTERN = re.compile(
 TIME_FORMAT = "%d/%b/%Y:%H:%M:%S %z"
 
 
+class LogEntry:
+    """One successfully parsed log line."""
+
+    __slots__ = ("ip", "time", "method", "url", "status", "size", "agent")
+
+    def __init__(self, ip, time, method, url, status, size, agent):
+        self.ip = ip
+        self.time = time          # datetime, timezone-aware
+        self.method = method
+        self.url = url
+        self.status = status      # int, e.g. 200
+        self.size = size          # int bytes, or None when the log has "-"
+        self.agent = agent
+
+    def __repr__(self):
+        return (f"LogEntry({self.ip} {self.time} {self.method} "
+                f"{self.url} {self.status})")
+
+
