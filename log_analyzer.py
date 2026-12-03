@@ -25,3 +25,17 @@ import re
 import sys
 from collections import Counter
 from datetime import datetime, timedelta
+
+# Combined log format, e.g.:
+# 203.0.113.7 - - [03/Dec/2026:09:14:22 +0530] "GET /index.html HTTP/1.1"
+#   200 4312 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ..."
+LOG_PATTERN = re.compile(
+    r'^(?P<ip>\S+) \S+ \S+ \[(?P<time>[^\]]+)\] '
+    r'"(?P<method>\S+) (?P<url>\S+) [^"]*" '
+    r'(?P<status>\d{3}) (?P<size>\S+) '
+    r'"(?P<referer>[^"]*)" "(?P<agent>[^"]*)"'
+)
+
+TIME_FORMAT = "%d/%b/%Y:%H:%M:%S %z"
+
+
